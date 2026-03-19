@@ -1,0 +1,272 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #faf5ef;
+  --surface: #fff;
+  --surface-hover: #f5efe7;
+  --border: transparent;
+  --text: #1a1a1a;
+  --text-muted: #7a7472;
+  --accent: #2d2d2d;
+  --accent-dim: rgba(0, 0, 0, 0.06);
+  --green: #22c55e;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 2.5rem;
+  background: var(--bg);
+}
+
+.topbar h1 {
+  font-family: "DM Serif Display", serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.topbar .subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Dashboard ────────────────────────────────── */
+
+.dashboard {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+.dashboard > h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+
+.dashboard > p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+/* ── Course Cards ─────────────────────────────── */
+
+.course-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.course-card {
+  background: var(--surface);
+  padding: 1.4rem 1.6rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s, box-shadow 0.2s;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.course-card::before { display: none; }
+
+.course-card:hover {
+  background: var(--surface-hover);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.course-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--accent-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.course-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--text);
+}
+
+.course-name {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.course-abbr {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.course-card .card-arrow {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  transition: transform 0.2s;
+}
+.course-card:hover .card-arrow {
+  transform: translateY(-50%) translateX(3px);
+}
+.course-card .card-arrow svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--text-muted);
+  fill: none;
+  stroke-width: 2;
+}
+.course-card:hover .card-arrow svg {
+  stroke: var(--text);
+}
+
+/* ── Activity Grid (course page) ──────────────── */
+
+.activity-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.activity-card {
+  background: var(--surface);
+  padding: 1.5rem 1.6rem;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s, box-shadow 0.2s;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.activity-card::before { display: none; }
+
+.activity-card:hover {
+  background: var(--surface-hover);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.card-number {
+  font-family: "DM Serif Display", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text);
+  opacity: 0.12;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+}
+
+.card-desc {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  background: var(--accent-dim);
+  color: var(--text);
+}
+
+.activity-card .card-arrow {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+}
+.activity-card .card-arrow svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--text-muted);
+  fill: none;
+  stroke-width: 2;
+}
+.activity-card:hover .card-arrow svg {
+  stroke: var(--text);
+}
+
+.placeholder-card {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.placeholder-card .card-title {
+  color: var(--text-muted);
+}
+
+/* ── Back Link ────────────────────────────────── */
+
+.back-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+.back-link:hover {
+  color: var(--text);
+}
+
+/* ── Course Header (course page) ──────────────── */
+
+.course-badge {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.55rem;
+  background: var(--accent-dim);
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP History Prep</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <a href="/" style="text-decoration:none;color:inherit"><h1>AP History Prep</h1></a>
+      <span class="subtitle" id="topbarSub">Course Activities</span>
+    </div>
+    <a href="/" class="back-link">&larr; All Courses</a>
+  </div>
+
+  <main class="dashboard">
+    <div class="course-badge" id="courseBadge"></div>
+    <h2 id="courseTitle">Activities</h2>
+    <p id="courseDesc">Choose an activity to start reviewing.</p>
+
+    <div class="activity-grid" id="activityGrid"></div>
+  </main>
+
+  <script>
+    const COURSES = {
+      apush:   { name: "AP US History",              abbr: "APUSH",  color: "#d4564e" },
+      apworld: { name: "AP World History",            abbr: "World",  color: "#5b8fd4" },
+      aphug:   { name: "AP Human Geography",          abbr: "AP HuG", color: "#5bad6e" },
+      apgov:   { name: "AP Government & Politics",    abbr: "AP Gov", color: "#a87fd4" },
+    };
+
+    const id = new URLSearchParams(location.search).get("id");
+    const course = COURSES[id];
+
+    if (!course) {
+      location.href = "/";
+    } else {
+      document.title = `${course.name} — AP History Prep`;
+      document.getElementById("topbarSub").textContent = course.name;
+      document.getElementById("courseBadge").textContent = course.abbr;
+      document.getElementById("courseTitle").textContent = course.name;
+      document.getElementById("courseDesc").textContent = `Review activities tailored for ${course.name}.`;
+
+      const grid = document.getElementById("activityGrid");
+
+      grid.innerHTML = `
+        <a class="activity-card" href="/activities/tier-list/?course=${id}">
+          <div class="card-number">01</div>
+          <div class="card-title">Historical Figure Tier List</div>
+          <p class="card-desc">Drag-and-drop key figures into tier rankings and debate your choices with an AI partner.</p>
+          <span class="card-tag">Ranking &amp; Analysis</span>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+        <a class="activity-card" href="/activities/events-ranking/?course=${id}">
+          <div class="card-number">02</div>
+          <div class="card-title">Historical Events Tier List</div>
+          <p class="card-desc">Rank key events from the CED by historical impact and debate your reasoning with an AI partner.</p>
+          <span class="card-tag">Events &amp; Impact</span>
+          <div class="card-arrow">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </a>
+        <div class="activity-card placeholder-card">
+          <div class="card-number">03</div>
+          <div class="card-title">Coming Soon</div>
+          <p class="card-desc">More activities are being built. Check back soon for new review formats.</p>
+          <span class="card-tag">TBD</span>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

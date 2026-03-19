@@ -1,0 +1,459 @@
+/* ── Full-viewport layout ────────────────────── */
+
+.tier-body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar-compact {
+  padding: 0.5rem 1.5rem;
+  flex-shrink: 0;
+}
+.topbar-compact h1 { font-size: 1rem; }
+
+.btn-export-sm {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 1rem;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-export-sm:hover { opacity: 0.7; }
+
+/* ── Main split: tier left, chat right ───────── */
+
+.tier-viewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 0;
+  padding: 0.5rem 1rem 0.75rem;
+}
+
+.tier-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 0.75rem;
+}
+
+/* ── Figure Bank (horizontal strip at top) ───── */
+
+.figure-bank {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  overflow-x: auto;
+  flex-shrink: 0;
+  min-height: 100px;
+  align-items: flex-start;
+}
+
+.figure-bank.drag-over {
+  background: var(--surface-hover);
+}
+
+.figure-bank.bank-locked {
+  opacity: 0.35;
+  pointer-events: none;
+  position: relative;
+}
+.figure-bank.bank-locked::after {
+  content: "Explain your ranking first";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: rgba(250, 245, 239, 0.7);
+}
+
+/* ── Tier Board ──────────────────────────────── */
+
+.tier-board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.tier-row {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.tier-row + .tier-row {
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.tier-label {
+  width: 52px;
+  min-width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "DM Serif Display", serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #000;
+  user-select: none;
+}
+
+.tier-drop {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  background: transparent;
+  min-height: 0;
+  transition: background 0.15s ease;
+}
+
+.tier-drop.drag-over {
+  background: rgba(0,0,0,0.03);
+}
+
+/* ── Figure Cards ────────────────────────────── */
+
+.figure-card {
+  width: 76px;
+  cursor: grab;
+  user-select: none;
+  overflow: hidden;
+  background: var(--bg);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.figure-card:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+.figure-card.dragging {
+  opacity: 0.3;
+  transform: scale(0.92);
+}
+
+.figure-card img {
+  width: 100%;
+  height: 66px;
+  object-fit: cover;
+  display: block;
+  background: #e8e0d6;
+}
+
+.figure-card .fig-name {
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 3px 3px;
+  line-height: 1.2;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--surface);
+}
+
+/* ── Touch support ───────────────────────────── */
+@media (pointer: coarse) {
+  .figure-card { cursor: default; }
+}
+
+/* ── Right chat column ───────────────────────── */
+
+.chat-col {
+  width: 380px;
+  min-width: 380px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  flex-shrink: 0;
+}
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.chat-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.chat-avatar {
+  width: 34px;
+  height: 34px;
+  background: var(--accent-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+.chat-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.chat-status {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.voice-toggle {
+  background: none;
+  border: 1px solid rgba(0,0,0,0.1);
+  color: var(--text-muted);
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.voice-toggle:hover {
+  background: var(--accent-dim);
+  color: var(--text);
+}
+.voice-toggle svg { width: 15px; height: 15px; }
+.voice-toggle .icon-voice-on { display: none; }
+.voice-toggle.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+.voice-toggle.active .icon-voice-off { display: none; }
+.voice-toggle.active .icon-voice-on { display: block; }
+
+/* ── Chat Messages ───────────────────────────── */
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.msg { display: flex; }
+.msg-ai { justify-content: flex-start; }
+.msg-user { justify-content: flex-end; }
+
+.msg-bubble {
+  max-width: 88%;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+.msg-ai .msg-bubble {
+  background: var(--bg);
+  color: var(--text);
+}
+.msg-user .msg-bubble {
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 500;
+}
+.msg-bubble em { font-style: italic; }
+
+.msg-speaking { position: relative; }
+.msg-speaking::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 10px;
+  width: 20px;
+  height: 3px;
+  background: var(--text);
+  animation: pulse-bar 1s ease-in-out infinite;
+}
+@keyframes pulse-bar {
+  0%, 100% { opacity: 0.3; transform: scaleX(1); }
+  50% { opacity: 1; transform: scaleX(1.5); }
+}
+
+/* ── Typing Indicator ────────────────────────── */
+
+.typing-indicator {
+  display: flex;
+  gap: 5px;
+  padding: 0.65rem 0.9rem;
+  background: var(--bg);
+  width: fit-content;
+}
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  animation: typing-bounce 1.4s infinite ease-in-out;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.15s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* ── Chat Input ──────────────────────────────── */
+
+.chat-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  flex-shrink: 0;
+}
+
+.chat-input-row textarea {
+  flex: 1;
+  background: var(--bg);
+  border: none;
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  padding: 0.55rem 0.75rem;
+  resize: none;
+  max-height: 100px;
+  line-height: 1.45;
+}
+.chat-input-row textarea:focus { outline: none; }
+.chat-input-row textarea::placeholder { color: var(--text-muted); }
+
+.chat-send {
+  width: 38px;
+  height: 38px;
+  background: var(--text);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+.chat-send:hover { opacity: 0.7; }
+.chat-send:disabled { opacity: 0.25; cursor: not-allowed; }
+.chat-send svg { width: 17px; height: 17px; stroke: var(--bg); }
+
+/* ── Voice Input Row ──────────────────────────── */
+
+.voice-input-row {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.voice-input-row.hidden { display: none; }
+
+.mic-btn {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--bg);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.mic-btn:hover { background: rgba(0,0,0,0.04); }
+
+.mic-btn .mic-icon {
+  width: 22px;
+  height: 22px;
+  stroke: var(--text-muted);
+  flex-shrink: 0;
+  transition: stroke 0.2s;
+}
+.mic-btn .mic-label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.mic-btn.listening {
+  background: #fee2e2;
+}
+.mic-btn.listening .mic-icon { stroke: #dc2626; }
+.mic-btn.listening .mic-label { color: #dc2626; }
+
+.mic-pulse {
+  position: absolute;
+  inset: 0;
+  background: rgba(220, 38, 38, 0.08);
+  opacity: 0;
+  pointer-events: none;
+}
+.mic-btn.listening .mic-pulse {
+  animation: mic-pulse-anim 1.5s ease-in-out infinite;
+}
+@keyframes mic-pulse-anim {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.mic-transcript {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  min-height: 1rem;
+  padding: 0 0.5rem;
+  max-height: 2.5rem;
+  overflow: hidden;
+}
+
+/* ── Hide old FAB/panel (replaced by chat-col) ─ */
+.debate-fab, .debate-panel { display: none !important; }
+
+/* ── Export ───────────────────────────────────── */
+.btn-export { display: none; }

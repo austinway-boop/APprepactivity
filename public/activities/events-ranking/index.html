@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events Ranking – AP History Prep</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/activities/tier-list/tier-list.css" />
+</head>
+<body class="tier-body">
+  <div class="topbar topbar-compact">
+    <div style="display:flex;align-items:center;gap:1rem">
+      <a href="/" style="text-decoration:none;color:inherit"><h1>AP History Prep</h1></a>
+      <span class="subtitle" id="topbarCourse"></span>
+    </div>
+    <div style="display:flex;align-items:center;gap:1.25rem">
+      <button class="btn-export-sm" id="btnExport" title="Export rankings">Export</button>
+      <a href="/" class="back-link" id="backLink">&larr; Back</a>
+    </div>
+  </div>
+
+  <div class="tier-viewport">
+    <div class="tier-left">
+      <div class="figure-bank" id="figureBank"></div>
+      <div class="tier-board" id="tierBoard"></div>
+    </div>
+
+    <div class="chat-col">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <div class="chat-avatar">&#x1f393;</div>
+          <div>
+            <div class="chat-title">Debate Partner</div>
+            <div class="chat-status" id="debateStatus">Waiting for your first ranking...</div>
+          </div>
+        </div>
+        <div class="chat-header-right">
+          <button class="voice-toggle" id="voiceToggle" title="Toggle voice mode">
+            <svg class="icon-voice-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <svg class="icon-voice-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="chat-messages" id="debateMessages">
+        <div class="msg msg-ai">
+          <div class="msg-bubble">Rank these events by historical impact. Drag one in and tell me why it matters — I'll push back if your reasoning is weak.</div>
+        </div>
+      </div>
+      <div class="chat-input-row" id="textInputRow">
+        <textarea id="debateInput" placeholder="Explain your reasoning..." rows="1"></textarea>
+        <button class="chat-send" id="debateSend" title="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="voice-input-row hidden" id="voiceInputRow">
+        <button class="mic-btn" id="micBtn">
+          <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span class="mic-label" id="micLabel">Click to speak</span>
+          <div class="mic-pulse" id="micPulse"></div>
+        </button>
+        <div class="mic-transcript" id="micTranscript"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="events-data.js"></script>
+  <script src="/activities/tier-list/tier-list.js"></script>
+  <script src="/activities/tier-list/debate.js"></script>
+</body>
+</html>
