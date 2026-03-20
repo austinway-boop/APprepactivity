@@ -130,7 +130,7 @@
       try { recognition.stop(); } catch (e) {}
     }
 
-    const fullText = (accumulatedTranscript + " " + (micTranscript.textContent || "")).trim();
+    const fullText = accumulatedTranscript.trim();
     accumulatedTranscript = "";
     micTranscript.textContent = "";
 
